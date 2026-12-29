@@ -40,8 +40,12 @@ export function Nav() {
       apply();
     });
     // The hero switches from light to dark while it stays on screen.
-    const heroPanel = document.querySelector("#top [data-nav-theme]");
-    const mutations = new MutationObserver(apply);
+    const heroPanel = document.querySelector<HTMLElement>("#top [data-nav-theme]");
+    const mutations = new MutationObserver(() => {
+      // Inside the hero, read the panel itself: `current` may be the dark intro left over from scrolling down.
+      if (heroPanel && (!current || current.closest("#top"))) setTheme(heroPanel.dataset.navTheme as Theme);
+      else apply();
+    });
     if (heroPanel) mutations.observe(heroPanel, { attributeFilter: ["data-nav-theme"] });
 
     const stopActive = watchBand("main > section", "-45% 0px -54% 0px", (el) => {
