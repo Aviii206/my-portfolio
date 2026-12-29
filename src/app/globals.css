@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Keep in sync with STAGE_QUERY in src/lib/motion.ts */
+@custom-variant stage (@media (min-width: 64rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled));
+
+@theme {
+  --color-paper: #f0f0f0;
+  --color-ink: #121212;
+  --color-heading: #171717;
+  --color-panel: #1c1c1c;
+  --color-disc: #1e1e1e;
+  --color-line: #565656;
+  --color-muted-light: #666666;
+  --color-muted-dark: #999999;
+  --color-accent: #ff0000;
+  --color-accent-on-light: #d40000;
+  --breakpoint-wide: 70rem;
+  --font-sans: var(--font-alexandria), system-ui, sans-serif;
+  --font-logo: var(--font-inter), system-ui, sans-serif;
+}
+
+:root {
+  /* One Figma pixel, scaled so the 1280x832 frame always fits the screen. */
+  --u: min(calc(100vw / 1280), calc(100svh / 832));
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+body {
+  background: var(--color-ink);
+  overflow-x: clip;
+}
+
+section:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}
