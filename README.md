@@ -15,11 +15,26 @@ npm run build && npm start
 ## Contact form
 
 Works without setup: it opens the visitor's email app with the message filled in.
-To send directly from the site, create a key at [resend.com](https://resend.com)
-with the same email address as in `portfolio.ts`, set `RESEND_API_KEY` (see
-`.env.example`), and redeploy.
+To send directly from the site:
+
+1. Create a sending key at [resend.com](https://resend.com) using the same email
+   address as in `portfolio.ts`.
+2. Put it in `.env.local` for local runs (copy `.env.example`; `.env.local` is
+   git-ignored):
+   ```
+   RESEND_API_KEY=re_...
+   ```
+3. Add the same variable in Vercel (see below) and redeploy.
+
+The sender is `onboarding@resend.dev`, which only delivers to the address on your
+Resend account. To send to other addresses, verify a domain in Resend and change
+`from` in `src/app/api/contact/route.ts`.
 
 ## Deploy on Vercel
 
-Import the repository. If this folder is inside a larger repository, set
-**Root Directory** to `my-portfolio`. No other settings are needed.
+1. Import the repository. If this folder is inside a larger repository, set
+   **Root Directory** to `my-portfolio`.
+2. In **Settings → Environment Variables**, add `RESEND_API_KEY` for Production
+   (and Preview, if you want the form to work there).
+3. Deploy. Environment variables from `.env.local` are not uploaded, so step 2 is
+   required for the contact form to send.
