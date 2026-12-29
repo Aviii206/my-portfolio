@@ -9,6 +9,9 @@ import { scrollToY } from "@/lib/scroll";
 import { buttonDark, buttonLight } from "./button";
 import { SectionLink } from "./SectionLink";
 
+const PORTRAIT_FADE = "linear-gradient(to bottom, black 70%, transparent 100%)";
+const BLUR_FADE = "linear-gradient(to top, black 0%, transparent 100%)";
+
 /**
  * Figma frames 1 to 3. On desktop they play as one scroll sequence: portrait
  * over the name, name and portrait slide apart, then the dark intro appears.
@@ -42,7 +45,11 @@ export function Hero() {
           },
         });
         tl.to("[data-hero=name]", { x: u(-230), duration: 1 }, 0)
-          .to("[data-hero=portrait]", { x: u(250), duration: 1 }, 0)
+          .to(
+            "[data-hero=portrait]",
+            { x: u(250), scale: 1.08, transformOrigin: "50% 100%", duration: 1 },
+            0,
+          )
           .to("[data-hero=dark]", { opacity: 1, duration: 0.6, ease: "none" }, 1.05)
           .to("[data-hero=glow]", { opacity: 1, duration: 0.6, ease: "none" }, 1.05)
           // On short screens the label would sit under the buttons, so it fades out.
@@ -123,6 +130,13 @@ export function Hero() {
               fetchPriority="high"
               sizes="(min-width: 64rem) 55vw, min(100vw, 58vh)"
               className="relative h-auto w-full"
+              style={{ maskImage: PORTRAIT_FADE, WebkitMaskImage: PORTRAIT_FADE }}
+            />
+            {/* Blurs the lower body; the blur fades out toward the top so there is no hard edge. */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] backdrop-blur-md"
+              style={{ maskImage: BLUR_FADE, WebkitMaskImage: BLUR_FADE }}
             />
           </div>
         </div>
